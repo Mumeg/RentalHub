@@ -1,0 +1,6 @@
+{
+  "name": "Secure HTML Preview Sandbox",
+  "description": "Isolated browser preview environment for safely rendering and inspecting the RentalHub interactive HTML prototype and custom HTML snippets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

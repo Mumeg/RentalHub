@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub — Multi-Branch Vehicle Rental System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .artboard-frame {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Figma / Prototype Control Header -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Brand & DB Info -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-inner">
+                            <i data-lucide="car-front" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-base tracking-tight">RentalHub</span>
+                                <span class="text-[11px] font-medium bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full">Rental & Fleet System</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Multi-Branch Vehicle Rental & Fleet Inspection</p>
+                        </div>
+                    </div>
+                    <!-- Toggle Show All Artboards -->
+                    <button id="btn-all-mode" onclick="switchScreen('all')" class="lg:hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 transition">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Semua Layar
+                    </button>
+                </div>
+
+                <!-- Screen Switcher Pills -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="screen-nav">
+                    <button onclick="switchScreen('screen-1')" data-target="screen-1" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-slate-800 text-slate-300 hover:text-white">
+                        1. Login & Verifikasi
+                    </button>
+                    <button onclick="switchScreen('screen-2')" data-target="screen-2" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-blue-600 text-white shadow">
+                        2. Katalog Armada
+                    </button>
+                    <button onclick="switchScreen('screen-3')" data-target="screen-3" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-slate-800 text-slate-300 hover:text-white">
+                        3. Booking & Add-ons
+                    </button>
+                    <button onclick="switchScreen('screen-4')" data-target="screen-4" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-slate-800 text-slate-300 hover:text-white">
+                        4. Bayar & Denda
+                    </button>
+                    <button onclick="switchScreen('screen-5')" data-target="screen-5" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-slate-800 text-slate-300 hover:text-white">
+                        5. Dashboard Admin
+                    </button>
+                    <button onclick="switchScreen('screen-6')" data-target="screen-6" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition bg-slate-800 text-slate-300 hover:text-white">
+                        6. Inspeksi Unit
+                    </button>
+                    <button onclick="switchScreen('all')" data-target="all" class="nav-pill hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white ml-2">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Lihat Semua Artboard
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm">
+            <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toast-message">Aksi berhasil disimpan ke database!</span>
+        </div>
+    </div>
+
+    <!-- Main Artboard Canvas -->
+    <main id="canvas-container" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 1: LOGIN & VERIFIKASI IDENTITAS                                -->
+        <!-- ===================================================================== -->
+        <section id="screen-1" class="screen-section hidden artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center">01</span>
+                    <h2 class="font-bold text-slate-900 text-base">Registrasi, Login & Verifikasi Dokumen KTP/SIM</h2>
+                </div>
+            </div>
+
+            <div class="p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Auth Card -->
+                <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5">
+                    <div class="space-y-1">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Portal Penyewa</span>
+                        <h3 class="text-xl font-bold text-slate-900">Masuk ke Akun RentalHub</h3>
+                        <p class="text-xs text-slate-500">Verifikasi KTP & SIM diperlukan satu kali untuk layanan lepas kunci (self-drive).</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Mahasiswa / Pribadi</label>
+                            <input type="email" value="alya.nabila@student.ac.id" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                            <input type="password" value="••••••••••••" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Peran Akses</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" class="py-2 px-2 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-600">Customer</button>
+                                <button type="button" onclick="switchScreen('screen-5')" class="py-2 px-2 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Admin</button>
+                                <button type="button" onclick="switchScreen('screen-6')" class="py-2 px-2 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Inspector</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="switchScreen('screen-2'); showToast('Login berhasil sebagai Alya Nabila (Verified)')" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-sm transition flex items-center justify-center gap-2">
+                        <span>Masuk & Cari Kendaraan</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Right: Identity Verification Profile (KYC) -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base">Profil & Validasi Identitas Penyewa</h3>
+                            <p class="text-xs text-slate-500">Kelengkapan dokumen identitas untuk penyewaan kendaraan</p>
+                        </div>
+                        <span id="user-kyc-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <i data-lucide="badge-check" class="w-4 h-4"></i> Verified (Siap Lepas Kunci)
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+                            <input type="text" value="Alya Nabila" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp</label>
+                            <input type="text" value="085711223344" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">NIK KTP (16 Digit)</label>
+                            <input type="text" value="7471025508050003" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor SIM A / C</label>
+                            <input type="text" value="050898765432" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono">
+                        </div>
+                    </div>
+
+                    <!-- Document Upload Boxes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div class="border border-dashed border-emerald-300 bg-emerald-50/40 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="id-card" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-slate-800 truncate">e-KTP_AlyaNabila.jpg</p>
+                                <p class="text-[11px] text-emerald-700">Terverifikasi Admin • 1.2 MB</p>
+                            </div>
+                        </div>
+                        <div class="border border-dashed border-emerald-300 bg-emerald-50/40 rounded-xl p-4 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="credit-card" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-slate-800 truncate">SIM_A_C_Alya.jpg</p>
+                                <p class="text-[11px] text-emerald-700">Terverifikasi Admin • 980 KB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <span class="text-xs text-slate-500">Simulasi status akun:</span>
+                        <div class="flex gap-2">
+                            <button onclick="setKycStatus('verified')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white">Set Verified</button>
+                            <button onclick="setKycStatus('pending')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">Set Pending</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 2: KATALOG ARMADA MULTI-CABANG                                 -->
+        <!-- ===================================================================== -->
+        <section id="screen-2" class="screen-section artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">02</span>
+                    <h2 class="font-bold text-slate-900 text-base">Katalog Kendaraan & Ketersediaan Real-Time</h2>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- Filter Bar -->
+                <div class="bg-slate-900 text-white p-5 rounded-2xl grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5 font-medium">Cabang Pengambilan</label>
+                        <select id="filter-branch" onchange="filterVehicles()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Semua Cabang (Malang & Sidoarjo)</option>
+                            <option value="1">Cabang Pusat Soekarno-Hatta (Malang)</option>
+                            <option value="2">Cabang Stasiun Kota Baru (Malang)</option>
+                            <option value="3">Cabang Bandara Juanda (Sidoarjo)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5 font-medium">Kategori Kendaraan</label>
+                        <select id="filter-category" onchange="filterVehicles()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Semua Kategori (Mobil & Motor)</option>
+                            <option value="City Car Compact">City Car Compact</option>
+                            <option value="MPV Keluarga">MPV Keluarga</option>
+                            <option value="Motor Matic 125cc">Motor Matic 125cc</option>
+                            <option value="Motor Maxi 155cc">Motor Maxi 155cc</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5 font-medium">Status Ketersediaan</label>
+                        <select id="filter-status" onchange="filterVehicles()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Tampilkan Semua Status</option>
+                            <option value="available">Available (Siap Sewa)</option>
+                            <option value="rented">Rented (Sedang Disewa)</option>
+                            <option value="maintenance">Maintenance (Servis)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2.5">
+                        <div>
+                            <p class="text-[11px] text-slate-400">Unit Ditampilkan</p>
+                            <p id="vehicle-count" class="text-base font-bold text-white">5 Armada</p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-medium">Zero Double Booking</span>
+                    </div>
+                </div>
+
+                <!-- Vehicle Cards Grid -->
+                <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 3: KONFIGURASI SEWA, SOPIR & ADD-ONS                           -->
+        <!-- ===================================================================== -->
+        <section id="screen-3" class="screen-section hidden artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">03</span>
+                    <h2 class="font-bold text-slate-900 text-base">Konfigurasi Penyewaan, Pilihan Sopir & Add-ons</h2>
+                </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Form Configuration -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Selected Unit Banner -->
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                                <i data-lucide="car" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 id="booking-vehicle-name" class="font-bold text-slate-900">Honda Brio RS (2023)</h3>
+                                    <span id="booking-vehicle-plate" class="text-xs font-mono bg-white border border-slate-300 px-2 py-0.5 rounded font-semibold">N 1421 AB</span>
+                                </div>
+                                <p id="booking-vehicle-meta" class="text-xs text-slate-600 mt-0.5">City Car Compact • Automatic • 5 Kursi • Rp 300.000/hari</p>
+                            </div>
+                        </div>
+                        <button onclick="switchScreen('screen-2')" class="text-xs font-semibold text-blue-700 hover:underline">Ganti Unit</button>
+                    </div>
+
+                    <!-- Schedule & Branch Selection -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="calendar-clock" class="w-4 h-4 text-blue-600"></i> Jadwal & Lokasi Cabang
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Cabang Pengambilan</label>
+                                <select class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm">
+                                    <option>Cabang Pusat Soekarno-Hatta</option>
+                                    <option>Cabang Stasiun Kota Baru</option>
+                                    <option>Cabang Bandara Juanda</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Cabang Pengembalian</label>
+                                <select class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm">
+                                    <option>Cabang Pusat Soekarno-Hatta</option>
+                                    <option>Cabang Stasiun Kota Baru</option>
+                                    <option>Cabang Bandara Juanda (Lintas Cabang)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Mulai Sewa</label>
+                                <input type="datetime-local" value="2026-12-05T08:00" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Durasi Sewa (Hari)</label>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="updateDays(-1)" class="w-10 h-10 rounded-xl border border-slate-300 font-bold hover:bg-slate-100">-</button>
+                                    <input id="rental-days" type="number" value="2" min="1" max="30" onchange="recalculateBooking()" class="w-full text-center py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                                    <button type="button" onclick="updateDays(1)" class="w-10 h-10 rounded-xl border border-slate-300 font-bold hover:bg-slate-100">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Type: Self-Drive vs With Driver -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i> Jenis Layanan
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label onclick="setServiceType('self_drive')" id="card-self-drive" class="cursor-pointer border-2 border-blue-600 bg-blue-50/40 rounded-xl p-3.5 flex items-start gap-3">
+                                <input type="radio" name="service_type" checked class="mt-1 accent-blue-600">
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">Lepas Kunci (Self-Drive)</p>
+                                    <p class="text-xs text-slate-500">Wajib KTP & SIM Verified. Bebas atur rute perjalanan.</p>
+                                </div>
+                            </label>
+                            <label onclick="setServiceType('with_driver')" id="card-with-driver" class="cursor-pointer border border-slate-200 bg-white rounded-xl p-3.5 flex items-start gap-3">
+                                <input type="radio" name="service_type" class="mt-1 accent-blue-600">
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">Dengan Sopir (With Driver)</p>
+                                    <p class="text-xs text-slate-500">Termasuk pengemudi internal (+Rp 200.000/hari).</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Driver Selection Panel (Shown when with_driver selected) -->
+                        <div id="driver-selection-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                            <p class="text-xs font-semibold text-slate-700">Pilih Sopir Tersedia:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="bg-white border-2 border-blue-600 rounded-lg p-2.5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Budi Santoso</p>
+                                        <p class="text-[11px] text-slate-500">SIM A • Cabang Soekarno-Hatta</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-blue-600">Rp 200rb/hr</span>
+                                </div>
+                                <div class="bg-slate-100 border border-slate-200 rounded-lg p-2.5 flex items-center justify-between opacity-60">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">Hendra Wijaya</p>
+                                        <p class="text-[11px] text-slate-500">Status: On Duty</p>
+                                    </div>
+                                    <span class="text-[11px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">On Duty</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add-ons Selection -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="package-plus" class="w-4 h-4 text-blue-600"></i> Perlengkapan & Layanan Tambahan
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="addons-list">
+                            <label class="cursor-pointer border border-slate-200 hover:border-blue-400 rounded-xl p-3 flex items-center justify-between gap-2 bg-white">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" data-name="Antar-Jemput Stasiun/Bandara" data-price="50000" data-type="per_rental" onchange="recalculateBooking()" checked class="addon-check w-4 h-4 accent-blue-600 rounded">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Antar-Jemput Stasiun/Bandara</p>
+                                        <p class="text-[11px] text-slate-500">Biaya per penyewaan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-800">+Rp 50.000</span>
+                            </label>
+
+                            <label class="cursor-pointer border border-slate-200 hover:border-blue-400 rounded-xl p-3 flex items-center justify-between gap-2 bg-white">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" data-name="Baby Car Seat ISOFIX" data-price="40000" data-type="per_day" onchange="recalculateBooking()" class="addon-check w-4 h-4 accent-blue-600 rounded">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Baby Car Seat ISOFIX</p>
+                                        <p class="text-[11px] text-slate-500">Biaya per hari</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-800">+Rp 40.000/hr</span>
+                            </label>
+
+                            <label class="cursor-pointer border border-slate-200 hover:border-blue-400 rounded-xl p-3 flex items-center justify-between gap-2 bg-white">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" data-name="Helm SNI Ekstra" data-price="15000" data-type="per_rental" onchange="recalculateBooking()" class="addon-check w-4 h-4 accent-blue-600 rounded">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Helm SNI Ekstra</p>
+                                        <p class="text-[11px] text-slate-500">Biaya per penyewaan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-800">+Rp 15.000</span>
+                            </label>
+
+                            <label class="cursor-pointer border border-slate-200 hover:border-blue-400 rounded-xl p-3 flex items-center justify-between gap-2 bg-white">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" data-name="Jas Hujan Setelan" data-price="10000" data-type="per_rental" onchange="recalculateBooking()" class="addon-check w-4 h-4 accent-blue-600 rounded">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Jas Hujan Setelan</p>
+                                        <p class="text-[11px] text-slate-500">Biaya per penyewaan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-800">+Rp 10.000</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Transparent Cost Summary -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 space-y-5 sticky top-24">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <span class="text-[11px] text-blue-400 font-medium">Estimasi Rincian Sewa</span>
+                                <h3 class="font-bold text-lg">Ringkasan Biaya Transparan</h3>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300">RNT-20261205</span>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between text-slate-300">
+                                <span id="summary-base-label">Sewa Unit (2 hari x Rp 300.000)</span>
+                                <span id="summary-base-val" class="font-semibold text-white">Rp 600.000</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Jasa Sopir</span>
+                                <span id="summary-driver-val" class="font-semibold text-white">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Layanan Tambahan (Add-ons)</span>
+                                <span id="summary-addon-val" class="font-semibold text-white">Rp 50.000</span>
+                            </div>
+                            <div class="flex justify-between text-amber-300 text-xs pt-2 border-t border-slate-800">
+                                <span>Uang Jaminan / Deposit (Dikembalikan saat return)</span>
+                                <span id="summary-deposit-val" class="font-semibold">Rp 500.000</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400">Total Tagihan Awal</p>
+                                <p class="text-[11px] text-slate-400">Tarif Overtime: <span id="summary-overtime">Rp 35.000</span>/jam</p>
+                            </div>
+                            <p id="summary-grand-total" class="text-2xl font-extrabold text-emerald-400">Rp 1.150.000</p>
+                        </div>
+
+                        <button onclick="switchScreen('screen-4'); showToast('Booking RNT-20261205 dibuat! Status unit otomatis menjadi Rented.')" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30">
+                            <span>Konfirmasi & Lanjut Pembayaran</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 4: PEMBAYARAN, RIWAYAT SEWA & RINCIAN DENDA                    -->
+        <!-- ===================================================================== -->
+        <section id="screen-4" class="screen-section hidden artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">04</span>
+                    <h2 class="font-bold text-slate-900 text-base">Pembayaran Bertahap, Riwayat Transaksi & Rincian Denda</h2>
+                </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Payment Submission Form -->
+                <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-base">Konfirmasi Pembayaran</h3>
+                        <span class="text-xs font-mono bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-semibold">RNT-20261205</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Metode Pembayaran</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center gap-2 bg-white border border-blue-600 p-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                                <input type="radio" name="pay_method" checked class="accent-blue-600"> QRIS Instan
+                            </label>
+                            <label class="flex items-center gap-2 bg-white border border-slate-200 p-2.5 rounded-xl text-xs font-medium cursor-pointer">
+                                <input type="radio" name="pay_method" class="accent-blue-600"> Bank Transfer
+                            </label>
+                            <label class="flex items-center gap-2 bg-white border border-slate-200 p-2.5 rounded-xl text-xs font-medium cursor-pointer">
+                                <input type="radio" name="pay_method" class="accent-blue-600"> E-Wallet
+                            </label>
+                            <label class="flex items-center gap-2 bg-white border border-slate-200 p-2.5 rounded-xl text-xs font-medium cursor-pointer">
+                                <input type="radio" name="pay_method" class="accent-blue-600"> Cash di Cabang
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Nominal Transfer</span>
+                        <span id="pay-amount-display" class="text-lg font-extrabold text-slate-900">Rp 1.150.000</span>
+                    </div>
+
+                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-white">
+                        <i data-lucide="upload-cloud" class="w-6 h-6 text-blue-600 mx-auto mb-1"></i>
+                        <p class="text-xs font-semibold text-slate-700">Unggah Bukti Pembayaran (JPG/PNG)</p>
+                        <p class="text-[11px] text-slate-400">Menunggu verifikasi Admin setelah diunggah</p>
+                    </div>
+
+                    <button onclick="showToast('Bukti pembayaran berhasil dikirim dan menunggu verifikasi!')" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition">
+                        Kirim Bukti Pembayaran
+                    </button>
+                </div>
+
+                <!-- Right: Rental History & Itemized Penalties -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-base">Riwayat Sewa & Transparansi Denda Pelanggan</h3>
+                        <span class="text-xs text-slate-500">Penyewa: <strong>Alya Nabila</strong></span>
+                    </div>
+
+                    <!-- Completed Rental with Overtime Penalty -->
+                    <div class="border border-slate-200 rounded-2xl p-5 space-y-4 bg-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-xs font-bold bg-slate-900 text-white px-2.5 py-0.5 rounded">RNT-20261101</span>
+                                    <h4 class="font-bold text-slate-900 text-sm">Honda Brio RS • N 1421 AB</h4>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">20 Nov 2026, 08:00 — 22 Nov 2026, 10:00 (Cabang Soekarno-Hatta)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Completed</span>
+                        </div>
+
+                        <!-- Financial Breakdown -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <p class="text-slate-500">Sewa Dasar + Add-on</p>
+                                <p class="font-bold text-slate-900 text-sm mt-0.5">Rp 650.000</p>
+                                <p class="text-[11px] text-emerald-600 mt-0.5">DP & Pelunasan Lunas</p>
+                            </div>
+                            <div class="bg-rose-50/70 p-3 rounded-xl border border-rose-200">
+                                <p class="text-rose-700 font-semibold">Rincian Denda</p>
+                                <p class="font-bold text-rose-700 text-sm mt-0.5">Rp 70.000</p>
+                                <p class="text-[11px] text-rose-600 mt-0.5">Overtime 2 jam (Lunas)</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <p class="text-slate-500">Total Terbayar</p>
+                                <p class="font-bold text-slate-900 text-sm mt-0.5">Rp 720.000</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Deposit Rp 500rb Refunded</p>
+                            </div>
+                        </div>
+
+                        <!-- Audit Trail Inspection Summary -->
+                        <div class="bg-slate-50 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2 text-slate-600">
+                            <span><i data-lucide="gauge" class="w-3.5 h-3.5 inline mr-1 text-blue-600"></i> Odometer: <strong>24.150 km → 24.500 km</strong></span>
+                            <span><i data-lucide="fuel" class="w-3.5 h-3.5 inline mr-1 text-blue-600"></i> BBM: <strong>80% → 80%</strong></span>
+                            <span><i data-lucide="shield-check" class="w-3.5 h-3.5 inline mr-1 text-emerald-600"></i> Bodi aman tanpa lecet</span>
+                        </div>
+                    </div>
+
+                    <!-- Ongoing Rental Card -->
+                    <div class="border border-blue-200 rounded-2xl p-5 space-y-3 bg-blue-50/20">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded">RNT-20261102</span>
+                                    <h4 class="font-bold text-slate-900 text-sm">Toyota Avanza Veloz • N 1890 CD (With Driver)</h4>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">Ambil: Stasiun Kota Baru → Kembali: Bandara Juanda • Sopir: Hendra Wijaya</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Ongoing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 5: DASHBOARD ADMIN & LOG PERAWATAN ARMADA                      -->
+        <!-- ===================================================================== -->
+        <section id="screen-5" class="screen-section hidden artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center">05</span>
+                    <h2 class="font-bold text-slate-900 text-base">Dashboard Operasional Admin, Verifikasi & Log Servis</h2>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4">
+                        <p class="text-xs text-slate-500 font-medium">Total Armada Multi-Cabang</p>
+                        <p class="text-2xl font-extrabold text-slate-900 mt-1">5 Unit</p>
+                        <span class="text-[11px] text-slate-400">3 Cabang Aktif</span>
+                    </div>
+                    <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4">
+                        <p class="text-xs text-emerald-700 font-medium">Unit Available</p>
+                        <p class="text-2xl font-extrabold text-emerald-700 mt-1">3 Unit</p>
+                        <span class="text-[11px] text-emerald-600">Siap dipesan pelanggan</span>
+                    </div>
+                    <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4">
+                        <p class="text-xs text-blue-700 font-medium">Unit Rented</p>
+                        <p class="text-2xl font-extrabold text-blue-700 mt-1">1 Unit</p>
+                        <span class="text-[11px] text-blue-600">Sedang beroperasi</span>
+                    </div>
+                    <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4">
+                        <p class="text-xs text-amber-700 font-medium">Dalam Maintenance</p>
+                        <p class="text-2xl font-extrabold text-amber-700 mt-1">1 Unit</p>
+                        <span class="text-[11px] text-amber-600">W 1122 IJ (Xpander)</span>
+                    </div>
+                </div>
+
+                <!-- Verification Queues -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- User KTP/SIM Approval -->
+                    <div class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-sm text-slate-900">Antrean Verifikasi KTP/SIM Penyewa</h3>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">1 Pending</span>
+                        </div>
+                        <div id="pending-user-row" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-bold text-slate-900">Nadia Putri</p>
+                                <p class="text-xs text-slate-500 font-mono">NIK: 3573046002060005 • nadia.putri@gmail.com</p>
+                            </div>
+                            <div class="flex gap-1.5" id="user-verify-actions">
+                                <button onclick="verifyPendingUser('verified')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold">Approve</button>
+                                <button onclick="verifyPendingUser('rejected')" class="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Logs Table -->
+                    <div class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-sm text-slate-900">Log Servis & Pengingat Kilometer</h3>
+                            <span class="text-xs text-blue-600 font-semibold">+ Catat Servis</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="pb-2">Plat Unit</th>
+                                        <th class="pb-2">Jenis Servis</th>
+                                        <th class="pb-2">Biaya</th>
+                                        <th class="pb-2">Target Servis</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr>
+                                        <td class="py-2.5 font-mono font-bold">N 1421 AB</td>
+                                        <td class="py-2.5">Routine Service (Oli)</td>
+                                        <td class="py-2.5">Rp 650.000</td>
+                                        <td class="py-2.5 font-mono text-amber-700 font-semibold">25.000 km</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 font-mono font-bold">W 1122 IJ</td>
+                                        <td class="py-2.5">Repair Kaki-kaki</td>
+                                        <td class="py-2.5">Rp 1.450.000</td>
+                                        <td class="py-2.5 font-mono text-slate-700">36.000 km</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SCREEN 6: BERITA ACARA INSPEKSI SERAH TERIMA (PETUGAS)               -->
+        <!-- ===================================================================== -->
+        <section id="screen-6" class="screen-section hidden artboard-frame">
+            <!-- Artboard Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center">06</span>
+                    <h2 class="font-bold text-slate-900 text-base">Berita Acara Inspeksi Serah Terima (Check-In / Check-Out)</h2>
+                </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Inspector Input Form -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Kode Transaksi Sewa</label>
+                            <select class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium">
+                                <option>RNT-20261102 — Toyota Avanza Veloz (N 1890 CD)</option>
+                                <option>RNT-20261205 — Honda Brio RS (N 1421 AB)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tahap Inspeksi</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="toggleInspType('pickup')" id="btn-insp-pickup" class="py-2.5 rounded-xl text-xs font-medium bg-white border border-slate-300 text-slate-700">Pickup (Ambil)</button>
+                                <button type="button" onclick="toggleInspType('return')" id="btn-insp-return" class="py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white">Return (Kembali)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Angka Odometer Terkini</label>
+                            <div class="relative">
+                                <input id="insp-odometer" type="number" value="18540" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono font-bold">
+                                <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">km</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">Odometer saat Pickup: <strong>18.200 km</strong></p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <label class="text-xs font-semibold text-slate-700">Level Bahan Bakar (BBM)</label>
+                                <span id="fuel-val-label" class="text-xs font-bold text-blue-600">85%</span>
+                            </div>
+                            <input id="insp-fuel" type="range" min="0" max="100" value="85" oninput="updateFuelDisplay(this.value)" class="w-full accent-blue-600 mt-2">
+                            <p class="text-[11px] text-slate-500 mt-1">BBM saat Pickup: <strong>100%</strong> (Selisih -15%)</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Kondisi Bodi & Kelengkapan</label>
+                        <textarea rows="3" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm">Bodi eksterior bersih tanpa goresan baru, ban serep & dongkrak lengkap. BBM berkurang 15% dari posisi penuh saat pengambilan.</textarea>
+                    </div>
+                </div>
+
+                <!-- Right: Automated Penalty & Completion Summary -->
+                <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-bold text-sm text-slate-900">Kalkulasi Selisih & Denda Otomatis</h3>
+                            <span class="text-[11px] font-mono text-slate-500">Petugas: Dina M.</span>
+                        </div>
+
+                        <div id="fuel-fine-alert" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-amber-900">Potensi Denda Kekurangan BBM</span>
+                                <span id="fuel-fine-amount" class="text-xs font-extrabold text-amber-900">Rp 75.000</span>
+                            </div>
+                            <p class="text-[11px] text-amber-700">Terdeteksi kekurangan BBM dari standar 100% saat pickup.</p>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-slate-600">
+                            <p class="font-semibold text-slate-800">Pembaruan Status Otomatis Saat Selesai:</p>
+                            <ul class="space-y-1.5 list-disc pl-4">
+                                <li>Berita acara serah terima tersimpan permanen</li>
+                                <li>Angka odometer dan lokasi cabang akhir unit diperbarui</li>
+                                <li>Status kendaraan dan sopir kembali <strong>Available</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="showToast('Berita acara return tersimpan! Status unit & sopir kembali Available.')" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Simpan Berita Acara & Selesaikan Sewa</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Dataset matching RentalHub_FINPRO_DB.sql
+        const vehiclesData = [
+            {
+                id: 1,
+                plate: 'N 1421 AB',
+                brand: 'Honda',
+                model: 'Brio RS',
+                year: 2023,
+                category: 'City Car Compact',
+                type: 'car',
+                transmission: 'Automatic',
+                seats: 5,
+                odometer: '24.500 km',
+                rate: 300000,
+                overtime: 35000,
+                deposit: 500000,
+                branchId: '1',
+                branchName: 'Cabang Pusat Soekarno-Hatta',
+                status: 'available'
+            },
+            {
+                id: 2,
+                plate: 'N 1890 CD',
+                brand: 'Toyota',
+                model: 'Avanza Veloz',
+                year: 2024,
+                category: 'MPV Keluarga',
+                type: 'car',
+                transmission: 'Automatic',
+                seats: 7,
+                odometer: '18.200 km',
+                rate: 450000,
+                overtime: 50000,
+                deposit: 750000,
+                branchId: '2',
+                branchName: 'Cabang Stasiun Kota Baru',
+                status: 'rented'
+            },
+            {
+                id: 3,
+                plate: 'N 4321 EF',
+                brand: 'Honda',
+                model: 'Vario 125',
+                year: 2023,
+                category: 'Motor Matic 125cc',
+                type: 'motorcycle',
+                transmission: 'Automatic',
+                seats: 2,
+                odometer: '12.400 km',
+                rate: 85000,
+                overtime: 10000,
+                deposit: 150000,
+                branchId: '1',
+                branchName: 'Cabang Pusat Soekarno-Hatta',
+                status: 'available'
+            },
+            {
+                id: 4,
+                plate: 'N 5567 GH',
+                brand: 'Yamaha',
+                model: 'NMAX 155',
+                year: 2024,
+                category: 'Motor Maxi 155cc',
+                type: 'motorcycle',
+                transmission: 'Automatic',
+                seats: 2,
+                odometer: '9.800 km',
+                rate: 130000,
+                overtime: 15000,
+                deposit: 250000,
+                branchId: '2',
+                branchName: 'Cabang Stasiun Kota Baru',
+                status: 'available'
+            },
+            {
+                id: 5,
+                plate: 'W 1122 IJ',
+                brand: 'Mitsubishi',
+                model: 'Xpander Cross',
+                year: 2023,
+                category: 'MPV Keluarga',
+                type: 'car',
+                transmission: 'Automatic',
+                seats: 7,
+                odometer: '31.000 km',
+                rate: 450000,
+                overtime: 50000,
+                deposit: 750000,
+                branchId: '3',
+                branchName: 'Cabang Bandara Juanda',
+                status: 'maintenance'
+            }
+        ];
+
+        let selectedVehicle = vehiclesData[0];
+        let serviceType = 'self_drive';
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function renderVehicles() {
+            const branchVal = document.getElementById('filter-branch').value;
+            const catVal = document.getElementById('filter-category').value;
+            const statusVal = document.getElementById('filter-status').value;
+
+            const filtered = vehiclesData.filter(v => {
+                const matchBranch = branchVal === 'all' || v.branchId === branchVal;
+                const matchCat = catVal === 'all' || v.category === catVal;
+                const matchStatus = statusVal === 'all' || v.status === statusVal;
+                return matchBranch && matchCat && matchStatus;
+            });
+
+            document.getElementById('vehicle-count').textContent = `${filtered.length} Armada`;
+            const grid = document.getElementById('vehicle-grid');
+            grid.innerHTML = '';
+
+            filtered.forEach(v => {
+                let badgeHtml = '';
+                let btnHtml = '';
+
+                if (v.status === 'available') {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Available</span>`;
+                    btnHtml = `<button onclick="selectVehicleForBooking(${v.id})" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                        <span>Sewa Unit Ini</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>`;
+                } else if (v.status === 'rented') {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Rented</span>`;
+                    btnHtml = `<button disabled class="w-full py-2.5 bg-slate-100 text-slate-400 font-semibold rounded-xl text-xs cursor-not-allowed">Sedang Disewa</button>`;
+                } else {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Maintenance</span>`;
+                    btnHtml = `<button disabled class="w-full py-2.5 bg-slate-100 text-slate-400 font-semibold rounded-xl text-xs cursor-not-allowed">Dalam Perawatan</button>`;
+                }
+
+                const iconName = v.type === 'car' ? 'car' : 'bike';
+
+                grid.innerHTML += `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between hover:border-blue-300 transition shadow-sm">
+                        <div class="space-y-3.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                                        <i data-lucide="${iconName}" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-semibold text-blue-600">${v.category}</span>
+                                        <h3 class="font-bold text-slate-900 text-base leading-tight">${v.brand} ${v.model}</h3>
+                                    </div>
+                                </div>
+                                ${badgeHtml}
+                            </div>
+
+                            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100 text-xs">
+                                <span class="font-mono font-bold text-slate-800">${v.plate}</span>
+                                <span class="text-slate-500">Tahun ${v.year}</span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-600">
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <p class="text-slate-400">Transmisi</p>
+                                    <p class="font-semibold text-slate-800">${v.transmission}</p>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <p class="text-slate-400">Kapasitas</p>
+                                    <p class="font-semibold text-slate-800">${v.seats} Kursi</p>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-lg text-center">
+                                    <p class="text-slate-400">Odometer</p>
+                                    <p class="font-semibold text-slate-800">${v.odometer}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                                <span class="truncate">${v.branchName}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-lg font-extrabold text-slate-900">${formatRupiah(v.rate)}</span>
+                                    <span class="text-xs text-slate-500">/hari</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400">Deposit ${formatRupiah(v.deposit)}</span>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            lucide.createIcons();
+        }
+
+        function filterVehicles() {
+            renderVehicles();
+        }
+
+        function selectVehicleForBooking(id) {
+            selectedVehicle = vehiclesData.find(v => v.id === id) || vehiclesData[0];
+            document.getElementById('booking-vehicle-name').textContent = `${selectedVehicle.brand} ${selectedVehicle.model} (${selectedVehicle.year})`;
+            document.getElementById('booking-vehicle-plate').textContent = selectedVehicle.plate;
+            document.getElementById('booking-vehicle-meta').textContent = `${selectedVehicle.category} • ${selectedVehicle.transmission} • ${selectedVehicle.seats} Kursi • ${formatRupiah(selectedVehicle.rate)}/hari`;
+            recalculateBooking();
+            switchScreen('screen-3');
+            showToast(`Unit ${selectedVehicle.brand} ${selectedVehicle.model} dipilih untuk reservasi.`);
+        }
+
+        function updateDays(delta) {
+            const input = document.getElementById('rental-days');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 30) val = 30;
+            input.value = val;
+            recalculateBooking();
+        }
+
+        function setServiceType(type) {
+            serviceType = type;
+            const selfCard = document.getElementById('card-self-drive');
+            const driverCard = document.getElementById('card-with-driver');
+            const driverBox = document.getElementById('driver-selection-box');
+
+            if (type === 'self_drive') {
+                selfCard.className = 'cursor-pointer border-2 border-blue-600 bg-blue-50/40 rounded-xl p-3.5 flex items-start gap-3';
+                driverCard.className = 'cursor-pointer border border-slate-200 bg-white rounded-xl p-3.5 flex items-start gap-3';
+                driverBox.classList.add('hidden');
+            } else {
+                driverCard.className = 'cursor-pointer border-2 border-blue-600 bg-blue-50/40 rounded-xl p-3.5 flex items-start gap-3';
+                selfCard.className = 'cursor-pointer border border-slate-200 bg-white rounded-xl p-3.5 flex items-start gap-3';
+                driverBox.classList.remove('hidden');
+            }
+            recalculateBooking();
+        }
+
+        function recalculateBooking() {
+            const days = parseInt(document.getElementById('rental-days').value) || 1;
+            const baseCost = selectedVehicle.rate * days;
+            const driverCost = serviceType === 'with_driver' ? (200000 * days) : 0;
+
+            let addonCost = 0;
+            document.querySelectorAll('.addon-check:checked').forEach(cb => {
+                const price = parseInt(cb.dataset.price);
+                const chargeType = cb.dataset.type;
+                addonCost += chargeType === 'per_day' ? (price * days) : price;
+            });
+
+            const deposit = selectedVehicle.deposit;
+            const grandTotal = baseCost + driverCost + addonCost + deposit;
+
+            document.getElementById('summary-base-label').textContent = `Sewa Unit (${days} hari x ${formatRupiah(selectedVehicle.rate)})`;
+            document.getElementById('summary-base-val').textContent = formatRupiah(baseCost);
+            document.getElementById('summary-driver-val').textContent = formatRupiah(driverCost);
+            document.getElementById('summary-addon-val').textContent = formatRupiah(addonCost);
+            document.getElementById('summary-deposit-val').textContent = formatRupiah(deposit);
+            document.getElementById('summary-overtime').textContent = formatRupiah(selectedVehicle.overtime);
+            document.getElementById('summary-grand-total').textContent = formatRupiah(grandTotal);
+        }
+
+        function switchScreen(target) {
+            const sections = document.querySelectorAll('.screen-section');
+            const pills = document.querySelectorAll('.nav-pill');
+
+            if (target === 'all') {
+                sections.forEach(sec => sec.classList.remove('hidden'));
+            } else {
+                sections.forEach(sec => {
+                    if (sec.id === target) {
+                        sec.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                });
+            }
+
+            pills.forEach(pill => {
+                if (pill.dataset.target === target) {
+                    pill.classList.remove('bg-slate-800', 'text-slate-300');
+                    pill.classList.add('bg-blue-600', 'text-white', 'shadow');
+                } else if (pill.dataset.target !== 'all') {
+                    pill.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                    pill.classList.add('bg-slate-800', 'text-slate-300');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setKycStatus(status) {
+            const badge = document.getElementById('user-kyc-badge');
+            if (status === 'verified') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.innerHTML = `<i data-lucide="badge-check" class="w-4 h-4"></i> Verified (Siap Lepas Kunci)`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+                badge.innerHTML = `<i data-lucide="clock" class="w-4 h-4"></i> Pending (Menunggu Validasi Admin)`;
+            }
+            lucide.createIcons();
+        }
+
+        function selectPayType(btn, amountText) {
+            document.querySelectorAll('.pay-type-btn').forEach(b => {
+                b.className = 'pay-type-btn py-2 px-3 rounded-xl text-xs font-medium bg-white border border-slate-300 text-slate-700';
+            });
+            btn.className = 'pay-type-btn py-2 px-3 rounded-xl text-xs font-semibold bg-slate-900 text-white';
+            document.getElementById('pay-amount-display').textContent = amountText;
+        }
+
+        function verifyPendingUser(decision) {
+            const container = document.getElementById('user-verify-actions');
+            if (decision === 'verified') {
+                container.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Verified</span>`;
+                showToast('Akun Nadia Putri telah diverifikasi.');
+            } else {
+                container.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Rejected</span>`;
+                showToast('Dokumen Nadia Putri ditolak.');
+            }
+        }
+
+        function toggleInspType(type) {
+            const btnPick = document.getElementById('btn-insp-pickup');
+            const btnRet = document.getElementById('btn-insp-return');
+            if (type === 'pickup') {
+                btnPick.className = 'py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white';
+                btnRet.className = 'py-2.5 rounded-xl text-xs font-medium bg-white border border-slate-300 text-slate-700';
+            } else {
+                btnRet.className = 'py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white';
+                btnPick.className = 'py-2.5 rounded-xl text-xs font-medium bg-white border border-slate-300 text-slate-700';
+            }
+        }
+
+        function updateFuelDisplay(val) {
+            document.getElementById('fuel-val-label').textContent = `${val}%`;
+            const alertBox = document.getElementById('fuel-fine-alert');
+            const fineAmt = document.getElementById('fuel-fine-amount');
+            if (parseInt(val) < 100) {
+                const diff = 100 - parseInt(val);
+                const penalty = diff * 5000;
+                alertBox.classList.remove('hidden');
+                fineAmt.textContent = formatRupiah(penalty);
+            } else {
+                alertBox.classList.add('hidden');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // Initialize
+        window.onload = function() {
+            renderVehicles();
+            recalculateBooking();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
